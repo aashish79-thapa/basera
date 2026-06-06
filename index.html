@@ -1,0 +1,723 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basera — Student Hostel Finder, Kathmandu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brand:#E85D26;--brand2:#F7A623;--bl:#FEF0E7;--bd:#B83E0F;
+  --bg:#F8F5F0;--bg2:#EEEAE4;--bg3:#E3DED6;--card:#fff;
+  --t1:#1A1512;--t2:#6B5E52;--t3:#A9998A;
+  --border:#DED8D0;--r:14px;--sh:0 2px 12px rgba(0,0,0,.07);
+}
+body{font-family:'Instrument Sans',sans-serif;background:var(--bg);color:var(--t1);font-size:14px}
+.hidden{display:none!important}
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 1px 8px rgba(0,0,0,.05)}
+.logo{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--brand);letter-spacing:-1px;cursor:pointer}
+.logo span{color:var(--t1)}
+.tagline{font-size:11px;color:var(--t3);margin-top:1px}
+.nav-r{display:flex;gap:8px;align-items:center}
+.nbtn{font-family:'Instrument Sans',sans-serif;font-size:13px;padding:7px 16px;border-radius:8px;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--t1);font-weight:500;transition:.15s}
+.nbtn:hover{background:var(--bg2)}.nbtn.pri{background:var(--brand);color:#fff;border-color:var(--brand)}.nbtn.pri:hover{background:var(--bd)}
+.rp{font-size:11px;padding:4px 11px;border-radius:20px;font-weight:600;font-family:'Syne',sans-serif}
+.rp-a{background:#FEF0E7;color:#B83E0F;border:1px solid #F7C4A8}
+.rp-u{background:#EEF7F0;color:#1A6B35;border:1px solid #A8DABB}
+/* HERO */
+.hero{padding:52px 28px 38px;text-align:center;background:var(--card);border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(#F7A62330,transparent 70%);pointer-events:none}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:var(--bl);border:1px solid #F7C4A8;color:var(--bd);font-size:11px;font-weight:600;padding:5px 13px;border-radius:20px;margin-bottom:18px;letter-spacing:.3px;font-family:'Syne',sans-serif}
+.hero h1{font-family:'Syne',sans-serif;font-size:42px;font-weight:800;line-height:1.1;color:var(--t1);margin-bottom:14px;letter-spacing:-1.5px}
+.hero h1 em{color:var(--brand);font-style:normal}
+.hero-quote{font-size:14px;color:var(--t2);max-width:500px;margin:0 auto 26px;line-height:1.75;font-style:italic;border-left:3px solid var(--brand2);padding-left:14px;text-align:left}
+/* GENDER */
+.gbar{display:inline-flex;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:4px;margin-bottom:18px;gap:4px}
+.gbtn{font-family:'Instrument Sans',sans-serif;font-size:13px;font-weight:500;padding:9px 28px;border-radius:9px;border:none;cursor:pointer;background:transparent;color:var(--t2);transition:.15s}
+.gbtn.active{background:var(--card);color:var(--t1);border:1px solid var(--border);font-weight:600;box-shadow:var(--sh)}
+.gbtn.boys.active{color:#1A4C8A}.gbtn.girls.active{color:#8A1A4C}
+/* SEARCH */
+.sw{display:flex;gap:8px;max-width:540px;margin:0 auto 14px}
+.sw input{flex:1;height:44px;padding:0 14px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--t1);font-family:'Instrument Sans',sans-serif;font-size:14px}
+.sw input:focus{outline:none;border-color:var(--brand)}
+.sbtn{height:44px;padding:0 20px;background:var(--brand);color:#fff;border:none;border-radius:10px;font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:.15s}
+.sbtn:hover{background:var(--bd)}
+/* FILTERS */
+.fr{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
+.chip{font-size:12px;padding:6px 12px;border-radius:20px;border:1px solid var(--border);background:var(--card);color:var(--t2);cursor:pointer;font-weight:500;transition:.15s}
+.chip.active{background:var(--bl);border-color:#F7C4A8;color:var(--bd);font-weight:600}
+.chip:hover:not(.active){background:var(--bg2)}
+/* STATS */
+.stats{display:flex;justify-content:center;padding:16px 28px;background:var(--bg2);border-bottom:1px solid var(--border)}
+.stat{text-align:center;flex:1;max-width:130px}
+.sn{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--brand)}
+.sl{font-size:11px;color:var(--t3);margin-top:2px;font-weight:500}
+/* SECTION */
+.sec{padding:24px 28px}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.sh h2{font-family:'Syne',sans-serif;font-size:20px;font-weight:700}
+.sels{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sel{font-size:12px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--t2);cursor:pointer}
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
+.ch{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:.2s;box-shadow:var(--sh)}
+.ch:hover{border-color:var(--brand);box-shadow:0 4px 20px rgba(232,93,38,.15);transform:translateY(-2px)}
+.ci{height:135px;position:relative;display:flex;align-items:center;justify-content:center;font-size:52px}
+.bt{position:absolute;top:9px;left:9px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;font-family:'Syne',sans-serif}
+.bt-boys{background:#E6F0FB;color:#1A4C8A;border:1px solid #B5CFEF}
+.bt-girls{background:#FBE6F0;color:#8A1A4C;border:1px solid #EFB5CF}
+.vb{position:absolute;top:9px;right:9px;background:#EBF5E4;color:#2A6B12;border:1px solid #B5DF97;font-size:10px;padding:3px 8px;border-radius:20px;font-weight:600}
+.cb{padding:13px}
+.cn{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--t1);margin-bottom:3px}
+.cl{font-size:11px;color:var(--t2);margin-bottom:3px}
+.cd{font-size:11px;color:var(--bd);font-weight:600;background:var(--bl);padding:2px 8px;border-radius:20px;width:fit-content;margin-bottom:8px}
+.cp{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.pl{font-size:10px;padding:3px 8px;background:var(--bg2);border-radius:20px;color:var(--t2)}
+.cf{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:10px;gap:8px}
+.pr{font-family:'Syne',sans-serif;font-size:17px;font-weight:800}
+.pr span{font-size:11px;font-weight:400;color:var(--t2);font-family:'Instrument Sans',sans-serif}
+.bkbtn{font-size:12px;padding:7px 14px;background:var(--brand);color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:600;transition:.15s;white-space:nowrap}
+.bkbtn:hover{background:var(--bd)}
+/* DETAIL */
+.dbk{display:flex;align-items:center;gap:6px;padding:14px 28px;font-size:13px;color:var(--t2);cursor:pointer;border-bottom:1px solid var(--border);background:var(--card)}
+.dbk:hover{color:var(--brand)}
+.dphotos{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;padding:20px 28px 0;height:250px}
+.mp{grid-row:span 2;border-radius:12px 0 0 12px;display:flex;align-items:center;justify-content:center;font-size:80px}
+.sp{display:flex;align-items:center;justify-content:center;font-size:40px}
+.sp:first-of-type{border-radius:0 12px 0 0}.sp:last-child{border-radius:0 0 12px 0}
+.dbody{display:grid;grid-template-columns:1fr 310px;gap:24px;padding:24px 28px;align-items:start}
+@media(max-width:700px){.dbody{grid-template-columns:1fr}.dphotos{height:160px}}
+.dtitle{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;margin-bottom:6px}
+.dloc{font-size:13px;color:var(--t2);margin-bottom:10px}
+.ddist{display:inline-flex;align-items:center;gap:5px;background:var(--bl);color:var(--bd);border:1px solid #F7C4A8;font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px;margin-bottom:14px}
+.ddesc{font-size:14px;color:var(--t2);line-height:1.75;margin-bottom:16px}
+.dst{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin:16px 0 10px}
+.al{display:flex;gap:8px;flex-wrap:wrap}
+.at{padding:6px 12px;background:var(--bg2);border-radius:20px;font-size:12px;color:var(--t2);font-weight:500}
+/* ROOMS */
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:8px}
+.rc{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:var(--sh)}
+.rp2{height:90px;display:flex;align-items:center;justify-content:center;font-size:34px}
+.rb{padding:10px 12px}
+.rn{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:3px}
+.ra{font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;width:fit-content;margin-bottom:5px}
+.ra-y{background:#EBF5E4;color:#2A6B12}.ra-n{background:#FCEBEB;color:#8A1A1A}
+.rpr{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--brand);margin-top:5px}
+/* SIDEBAR */
+.bsb{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px;box-shadow:var(--sh);position:sticky;top:80px}
+.bsb h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:4px}
+.pbig{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--brand);margin-bottom:16px}
+.pbig span{font-size:13px;font-weight:400;color:var(--t2);font-family:'Instrument Sans',sans-serif}
+/* ADMIN */
+.aw{padding:0}
+.ah{padding:16px 28px;border-bottom:1px solid var(--border);background:var(--card);display:flex;align-items:center;gap:12px}
+.ah h2{font-family:'Syne',sans-serif;font-size:20px;font-weight:700}
+.atabs{display:flex;gap:2px;padding:0 28px;background:var(--card);border-bottom:1px solid var(--border)}
+.atab{font-family:'Instrument Sans',sans-serif;font-size:13px;padding:10px 18px;border:none;background:transparent;color:var(--t2);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;font-weight:500;transition:.15s}
+.atab.active{color:var(--brand);border-bottom-color:var(--brand);font-weight:600}
+.asec{display:none;padding:22px 28px}.asec.active{display:block}
+.scs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;box-shadow:var(--sh)}
+.scn{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--brand)}
+.scl{font-size:11px;color:var(--t3);margin-top:2px}
+.tt{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.tt h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:700}
+.addbtn{font-size:13px;padding:8px 16px;background:var(--brand);color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:'Instrument Sans',sans-serif;font-weight:600;transition:.15s}
+.addbtn:hover{background:var(--bd)}
+.tw{border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:var(--sh)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--bg2);padding:10px 13px;text-align:left;font-weight:600;color:var(--t2);border-bottom:1px solid var(--border);font-family:'Syne',sans-serif;font-size:12px}
+td{padding:10px 13px;border-bottom:1px solid var(--border);color:var(--t1);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#FAFAF8}
+.ta{display:flex;gap:5px}
+.tb{font-size:11px;padding:5px 10px;border-radius:7px;border:1px solid var(--border);background:transparent;cursor:pointer;font-family:'Instrument Sans',sans-serif;font-weight:500;transition:.15s}
+.tb:hover{background:var(--bg2)}
+.tb.d{color:#8A1A1A;border-color:#EFB5B5}.tb.d:hover{background:#FCEBEB}
+.tb.s{color:#1A6B35;border-color:#A8DABB}.tb.s:hover{background:#EEF7F0}
+/* FORM */
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.frow{margin-bottom:12px}
+.frow label{display:block;font-size:12px;color:var(--t2);margin-bottom:4px;font-weight:600}
+.frow input,.frow select,.frow textarea{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--t1);font-family:'Instrument Sans',sans-serif;font-size:13px}
+.frow input:focus,.frow select:focus,.frow textarea:focus{outline:none;border-color:var(--brand)}
+.frow textarea{height:68px;resize:vertical}
+.pu{border:2px dashed var(--border);border-radius:10px;padding:18px;text-align:center;cursor:pointer;color:var(--t3);font-size:12px;transition:.15s}
+.pu:hover{border-color:var(--brand);color:var(--brand)}
+.pp{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pt{width:64px;height:64px;border-radius:8px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:24px;background:var(--bg2)}
+.ag{display:flex;gap:6px;flex-wrap:wrap}
+.acb{display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;padding:5px 11px;border:1px solid var(--border);border-radius:20px;color:var(--t2);font-weight:500;transition:.15s;user-select:none}
+.acb input{accent-color:var(--brand)}
+.acb.chk{background:var(--bl);border-color:#F7C4A8;color:var(--bd)}
+/* OVERLAY */
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;align-items:flex-start;justify-content:center;padding:32px 16px;overflow-y:auto}
+.ov.open{display:flex}
+.modal{background:var(--card);border-radius:var(--r);padding:26px;width:100%;max-width:500px;margin-bottom:32px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.modal h3{font-family:'Syne',sans-serif;font-size:19px;font-weight:700;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between}
+.modal h3 button{background:none;border:none;cursor:pointer;color:var(--t3);font-size:17px}
+.mbtns{display:flex;gap:8px;margin-top:16px}
+.mbtns button{flex:1;height:40px;border-radius:8px;font-family:'Instrument Sans',sans-serif;font-size:14px;cursor:pointer;border:1px solid var(--border);font-weight:600;transition:.15s}
+.mbtns .p{background:var(--brand);color:#fff;border-color:var(--brand)}.mbtns .p:hover{background:var(--bd)}
+.mbtns .s{background:transparent;color:var(--t2)}
+/* GUIDE */
+.gp{padding:32px 28px;max-width:740px;margin:0 auto}
+.gp h2{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;margin-bottom:6px}
+.gp .sub{font-size:14px;color:var(--t2);margin-bottom:26px;line-height:1.6}
+.gs{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:14px;box-shadow:var(--sh)}
+.gsn{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--brand);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.gst{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:8px}
+.gsd{font-size:13px;color:var(--t2);line-height:1.75}
+.gsd ul{margin-left:18px;margin-top:6px}.gsd li{margin-bottom:4px}
+.gsd code{background:var(--bg2);padding:2px 7px;border-radius:5px;font-size:12px;color:var(--bd)}
+.ts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tt2{font-size:11px;font-weight:600;padding:5px 12px;border-radius:20px;background:var(--bg2);color:var(--t2);border:1px solid var(--border)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}
+.dot-active{background:#2A9B4E}.dot-pending{background:#B87A12}.dot-blocked{background:#C93B3B}
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:#1A1512;color:#fff;font-size:13px;padding:11px 20px;border-radius:10px;z-index:999;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;font-weight:500}
+.toast.show{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+ 
+<nav>
+  <div>
+    <div class="logo" onclick="goHome()">base<span>ra</span></div>
+    <div class="tagline">A student who searched — now helping you search</div>
+  </div>
+  <div class="nav-r" id="nav-r">
+    <button class="nbtn" onclick="showLogin()">Log in</button>
+    <button class="nbtn pri" onclick="showSignup()">Sign up free</button>
+  </div>
+</nav>
+ 
+<!-- HOME -->
+<div id="home-page">
+  <div class="hero">
+    <div class="hero-tag">✊ Built by a student, for students of Kathmandu</div>
+    <h1>I've been there.<br>Cold calls, bad rooms,<br><em>no choice.</em></h1>
+    <div class="hero-quote">
+      "I spent weeks running around Baneshwor and Koteshwor — calling numbers that didn't pick up, visiting hostels that looked nothing like the photos. I built Basera so no student has to go through that again."
+    </div>
+    <div class="gbar">
+      <button class="gbtn boys active" onclick="setGender('boys',this)">🏠 Boys</button>
+      <button class="gbtn girls" onclick="setGender('girls',this)">🌸 Girls</button>
+    </div>
+    <div class="sw">
+      <input type="text" id="si" placeholder="Search hostel name or area…" onkeydown="if(event.key==='Enter')doSearch()"/>
+      <button class="sbtn" onclick="doSearch()">Search</button>
+    </div>
+    <div class="fr">
+      <button class="chip active" onclick="tc(this,'wifi')">📶 WiFi</button>
+      <button class="chip" onclick="tc(this,'meals')">🍱 Meals</button>
+      <button class="chip" onclick="tc(this,'ac')">❄️ AC</button>
+      <button class="chip" onclick="tc(this,'laundry')">🫧 Laundry</button>
+      <button class="chip" onclick="tc(this,'24hr')">🕐 24hr entry</button>
+      <button class="chip" onclick="tc(this,'attached')">🚿 Attached bath</button>
+      <button class="chip" onclick="tc(this,'parking')">🏍️ Parking</button>
+      <button class="chip" onclick="tc(this,'study')">📚 Study room</button>
+      <button class="chip" onclick="tc(this,'cctv')">📷 CCTV</button>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="sn" id="sc">8</div><div class="sl">Hostels listed</div></div>
+    <div class="stat"><div class="sn">12</div><div class="sl">Areas covered</div></div>
+    <div class="stat"><div class="sn">2.4k</div><div class="sl">Students helped</div></div>
+    <div class="stat"><div class="sn">Free</div><div class="sl">Always to browse</div></div>
+  </div>
+  <div class="sec">
+    <div class="sh">
+      <h2 id="lt">Boys hostels near you</h2>
+      <div class="sels">
+        <select class="sel" id="college-filter" onchange="renderCards()">
+          <option value="">📍 All areas</option>
+          <option value="Baneshwor">Near Baneshwor</option>
+          <option value="Koteshwor">Near Koteshwor</option>
+          <option value="Putalisadak">Near Putalisadak</option>
+          <option value="Lagankhel">Near Lagankhel</option>
+          <option value="Kalanki">Near Kalanki</option>
+          <option value="New Baneshwor">Near New Baneshwor</option>
+        </select>
+        <select class="sel" onchange="sortCards(this.value)">
+          <option value="rating">⭐ Top rated</option>
+          <option value="price">💸 Lowest price</option>
+          <option value="dist">📍 Closest first</option>
+          <option value="avail">✅ Rooms available</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid" id="cg"></div>
+  </div>
+  <div style="text-align:center;padding:16px 28px 28px;border-top:1px solid var(--border)">
+    <span style="font-size:13px;color:var(--t3);cursor:pointer" onclick="showGuide()">📖 How to deploy & manage this website as the owner →</span>
+  </div>
+</div>
+ 
+<!-- DETAIL -->
+<div id="detail-page" class="hidden">
+  <div class="dbk" onclick="goHome()">← Back to listings</div>
+  <div id="detail-content"></div>
+</div>
+ 
+<!-- ADMIN -->
+<div id="admin-page" class="hidden aw">
+  <div class="ah">
+    <span style="font-size:22px">⚙️</span>
+    <h2>Admin Dashboard</h2>
+    <span class="rp rp-a">Admin</span>
+  </div>
+  <div class="atabs">
+    <button class="atab active" onclick="switchTab('hostels',this)">🏠 Hostels</button>
+    <button class="atab" onclick="switchTab('users',this)">👥 Users</button>
+  </div>
+  <div id="tab-hostels" class="asec active">
+    <div class="scs">
+      <div class="sc"><div class="scn" id="adm-total">8</div><div class="scl">Total hostels</div></div>
+      <div class="sc"><div class="scn" id="adm-boys">4</div><div class="scl">Boys hostels</div></div>
+      <div class="sc"><div class="scn" id="adm-girls">4</div><div class="scl">Girls hostels</div></div>
+      <div class="sc"><div class="scn" id="adm-rooms">0</div><div class="scl">Total rooms</div></div>
+    </div>
+    <div class="tt"><h3>All Hostels</h3><button class="addbtn" onclick="openAdd()">+ Add hostel</button></div>
+    <div class="tw"><table>
+      <thead><tr><th>Name</th><th>Area</th><th>Type</th><th>Fee/mo</th><th>Rooms</th><th>Distance</th><th>Rating</th><th>Verified</th><th>Actions</th></tr></thead>
+      <tbody id="htbody"></tbody>
+    </table></div>
+  </div>
+  <div id="tab-users" class="asec">
+    <div class="tt"><h3>Registered Users</h3><span style="font-size:12px;color:var(--t3)" id="ucl"></span></div>
+    <div class="tw"><table>
+      <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="utbody"></tbody>
+    </table></div>
+  </div>
+</div>
+ 
+<!-- GUIDE -->
+<div id="guide-page" class="hidden">
+  <div class="gp">
+    <div class="dbk" style="padding:0;margin-bottom:20px" onclick="goHome()">← Back to home</div>
+    <h2>How to launch Basera as your real website</h2>
+    <div class="sub">You built this idea. Here's exactly what you need to turn it into a real, working website that students in Kathmandu can use — step by step, in plain language.</div>
+ 
+    <div class="gs">
+      <div class="gsn">Step 1</div>
+      <div class="gst">Get the code built properly (or learn it yourself)</div>
+      <div class="gsd">This is a working demo. To make it a real website you need it converted into a proper web application.<ul>
+        <li><strong>Hire a local developer</strong> — find a student developer at Kathmandu University, IOE, or KUSOM. Show them this demo. Ask them to build it using <code>Next.js</code> (frontend) + <code>Supabase</code> (free database + auth). Budget: <strong>Rs. 30,000–80,000</strong> one-time project.</li>
+        <li><strong>Learn it yourself</strong> — search "Next.js Supabase full stack tutorial" on YouTube. 2–3 months part-time. You'll own every part of your product.</li>
+      </ul></div>
+    </div>
+ 
+    <div class="gs">
+      <div class="gsn">Step 2</div>
+      <div class="gst">Set up your database — where all hostel data lives permanently</div>
+      <div class="gsd">Use <code>Supabase</code> (supabase.com) — free to start, no credit card needed. Create these tables:<ul>
+        <li><code>hostels</code> — name, area, type, fee, description, contact, verified, distance_km, near_college</li>
+        <li><code>rooms</code> — hostel_id, room_type, capacity, price_per_month, available_count, photos[]</li>
+        <li><code>users</code> — name, email, role (admin/user), college, status</li>
+        <li><code>bookings</code> — user_id, hostel_id, room_id, visit_date, message, status</li>
+      </ul>
+      Supabase gives you a free table editor — like Excel but for your website. You can add/edit hostels directly from there too, without touching code.</div>
+    </div>
+ 
+    <div class="gs">
+      <div class="gsn">Step 3</div>
+      <div class="gst">Host the website — make it accessible to everyone</div>
+      <div class="gsd">Use <code>Vercel</code> (vercel.com) — completely free for small websites. Upload your code to GitHub, connect it to Vercel, and your site goes live automatically. Every update you push goes live within seconds.<br><br>
+      For a real domain name, buy <code>basera.com.np</code> from <strong>Mercantile Nepal</strong> (mercantile.com.np) for around <strong>Rs. 1,500/year</strong>. Much more trustworthy than .vercel.app.</div>
+    </div>
+ 
+    <div class="gs">
+      <div class="gsn">Step 4</div>
+      <div class="gst">How you manage hostels as admin (no coding needed)</div>
+      <div class="gsd">Once the site is live, you:<ul>
+        <li>Log in with your admin account (only you know this password)</li>
+        <li>Go to <strong>Admin Dashboard</strong> — invisible to regular users</li>
+        <li>Click <strong>"Add hostel"</strong> → fill in all details: name, area, fee, total rooms, available rooms, distance from college, photos, amenities</li>
+        <li>Mark hostels as <strong>Verified</strong> only after you physically visit them</li>
+        <li>Edit or delete any hostel anytime</li>
+        <li>View all registered users, block fake accounts</li>
+      </ul>You never touch code again after the first setup.</div>
+    </div>
+ 
+    <div class="gs">
+      <div class="gsn">Step 5</div>
+      <div class="gst">Store and display hostel photos</div>
+      <div class="gsd">Use <code>Supabase Storage</code> (free, already included) or <code>Cloudinary</code> (free tier, easier). When you add a hostel, you upload photos from your phone or computer. They get stored in the cloud and appear on the hostel page automatically. No manual linking needed.</div>
+    </div>
+ 
+    <div class="gs">
+      <div class="gsn">Step 6</div>
+      <div class="gst">Get your first 20–30 hostels listed</div>
+      <div class="gsd">Walk to hostels near major colleges in Kathmandu — IOE area, Baneshwor, Koteshwor. Talk to the owner. Tell them: <em>"I'll list your hostel for free and bring you student inquiries."</em> Take photos yourself with your phone. Add them to your site. Once you have 20+ real hostels, share the link in:<ul>
+        <li>College WhatsApp groups</li>
+        <li>Facebook groups for new students (TU, IOE, KU admission groups)</li>
+        <li>Instagram — post every new hostel you add</li>
+      </ul></div>
+    </div>
+ 
+    <div class="gs">
+      <div class="gsn">Step 7 — When you're ready</div>
+      <div class="gst">How to make money from Basera</div>
+      <div class="gsd">Start completely free to build trust. Once you have traffic (500+ monthly visitors):<ul>
+        <li><strong>Featured listing</strong> — charge hostel owners Rs. 500–1,000/month to appear at the top</li>
+        <li><strong>Verified badge</strong> — charge Rs. 2,000–3,000 for a physical verification visit from you</li>
+        <li><strong>Booking commission</strong> — take 1–2% of first month's rent when a student books through you</li>
+        <li><strong>Premium listings</strong> — extra photos, video tour, highlighted card — Rs. 1,500/month</li>
+      </ul></div>
+    </div>
+ 
+    <div class="gs">
+      <div class="gsn">Total cost to launch</div>
+      <div class="gst">What you actually need to spend</div>
+      <div class="gsd"><ul>
+        <li>Database (Supabase) — <strong>Free</strong></li>
+        <li>Hosting (Vercel) — <strong>Free</strong></li>
+        <li>Domain name (basera.com.np) — <strong>Rs. 1,500/year</strong></li>
+        <li>Developer (if hiring) — <strong>Rs. 30,000–80,000 one-time</strong></li>
+        <li>Photography (your phone) — <strong>Free</strong></li>
+      </ul><br>You can launch a real version for under Rs. 2,000 if you build it yourself.</div>
+    </div>
+ 
+    <div style="margin-top:20px">
+      <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:10px;color:var(--t1)">Recommended tech stack:</div>
+      <div class="ts">
+        <span class="tt2">Next.js — frontend</span>
+        <span class="tt2">Supabase — database + auth + storage</span>
+        <span class="tt2">Vercel — free hosting</span>
+        <span class="tt2">Cloudinary — photo storage (optional)</span>
+        <span class="tt2">mercantile.com.np — .com.np domain</span>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- LOGIN MODAL -->
+<div class="ov" id="login-modal">
+  <div class="modal">
+    <h3>Log in to Basera <button onclick="closeAll()">✕</button></h3>
+    <div class="frow"><label>Email</label><input type="email" id="le" placeholder="your@email.com"/></div>
+    <div class="frow"><label>Password</label><input type="password" id="lp" placeholder="Password"/></div>
+    <div style="font-size:11px;color:var(--t3);padding:10px 12px;background:var(--bg2);border-radius:8px;margin-bottom:4px;line-height:1.75">
+      <strong style="color:var(--t2)">Demo logins:</strong><br>
+      Admin → <code style="background:var(--bg);padding:1px 5px;border-radius:4px">admin@basera.com</code> / <code style="background:var(--bg);padding:1px 5px;border-radius:4px">admin123</code><br>
+      Student → <code style="background:var(--bg);padding:1px 5px;border-radius:4px">student@basera.com</code> / <code style="background:var(--bg);padding:1px 5px;border-radius:4px">student123</code>
+    </div>
+    <div class="mbtns">
+      <button class="s" onclick="closeAll()">Cancel</button>
+      <button class="p" onclick="doLogin()">Log in</button>
+    </div>
+    <p style="font-size:12px;color:var(--t3);text-align:center;margin-top:12px">No account? <span style="color:var(--brand);cursor:pointer;font-weight:600" onclick="closeAll();showSignup()">Sign up free</span></p>
+  </div>
+</div>
+ 
+<!-- SIGNUP MODAL -->
+<div class="ov" id="signup-modal">
+  <div class="modal">
+    <h3>Join Basera <button onclick="closeAll()">✕</button></h3>
+    <div class="fr2">
+      <div class="frow"><label>Full name *</label><input type="text" id="sn" placeholder="Your name"/></div>
+      <div class="frow"><label>Phone</label><input type="text" id="sp" placeholder="98XXXXXXXX"/></div>
+    </div>
+    <div class="frow"><label>Email *</label><input type="email" id="se" placeholder="your@email.com"/></div>
+    <div class="frow"><label>Password *</label><input type="password" id="sw2" placeholder="Create password"/></div>
+    <div class="frow"><label>College (optional)</label><input type="text" id="sc2" placeholder="e.g. IOE Pulchowk, TU"/></div>
+    <div class="mbtns">
+      <button class="s" onclick="closeAll()">Cancel</button>
+      <button class="p" onclick="doSignup()">Create account</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- ADD/EDIT HOSTEL MODAL -->
+<div class="ov" id="hmodal">
+  <div class="modal" style="max-width:560px">
+    <h3 id="hmt">Add hostel <button onclick="closeAll()">✕</button></h3>
+    <input type="hidden" id="hid"/>
+    <div class="fr2">
+      <div class="frow"><label>Hostel name *</label><input type="text" id="hn" placeholder="e.g. Summit Boys Hostel"/></div>
+      <div class="frow"><label>Area *</label><input type="text" id="ha" placeholder="e.g. Baneshwor"/></div>
+    </div>
+    <div class="fr2">
+      <div class="frow"><label>Type *</label><select id="ht"><option value="boys">Boys</option><option value="girls">Girls</option></select></div>
+      <div class="frow"><label>Monthly fee (Rs.) *</label><input type="number" id="hf" placeholder="4500"/></div>
+    </div>
+    <div class="fr2">
+      <div class="frow"><label>Total rooms</label><input type="number" id="htr" placeholder="20"/></div>
+      <div class="frow"><label>Available rooms</label><input type="number" id="har" placeholder="5"/></div>
+    </div>
+    <div class="fr2">
+      <div class="frow"><label>Distance from nearest college (km)</label><input type="number" id="hd" placeholder="0.5" step="0.1"/></div>
+      <div class="frow"><label>Nearest college name</label><input type="text" id="hcol" placeholder="e.g. Patan College"/></div>
+    </div>
+    <div class="frow"><label>Full description</label><textarea id="hdesc" placeholder="Describe the hostel — location benefits, rules, what makes it great for students…"></textarea></div>
+    <div class="frow"><label>Contact number</label><input type="text" id="hcon" placeholder="98XXXXXXXX"/></div>
+    <div class="frow"><label>Amenities</label><div class="ag" id="ameng"></div></div>
+    <div class="frow">
+      <label>Hostel photos</label>
+      <div class="pu" onclick="fakePhoto('hphotos')">📷 Click to upload photos (JPG, PNG)</div>
+      <div class="pp" id="hphotos"></div>
+    </div>
+    <div class="frow" style="display:flex;align-items:center;gap:8px">
+      <input type="checkbox" id="hver" style="accent-color:var(--brand);width:15px;height:15px"/>
+      <label for="hver" style="font-size:13px;cursor:pointer;font-weight:500">✅ Mark as Verified (I've personally visited this hostel)</label>
+    </div>
+    <div class="mbtns">
+      <button class="s" onclick="closeAll()">Cancel</button>
+      <button class="p" onclick="saveHostel()">Save hostel</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- BOOK MODAL -->
+<div class="ov" id="book-modal">
+  <div class="modal">
+    <h3 id="bkt">Book a visit <button onclick="closeAll()">✕</button></h3>
+    <div class="frow"><label>Room type</label><select id="bkr"><option>Single room</option><option>Double sharing</option><option>Triple sharing</option></select></div>
+    <div class="frow"><label>Preferred visit date</label><input type="date" id="bkd"/></div>
+    <div class="frow"><label>Message to owner (optional)</label><textarea id="bkm" placeholder="Any questions or requirements…"></textarea></div>
+    <div class="mbtns">
+      <button class="s" onclick="closeAll()">Cancel</button>
+      <button class="p" onclick="confirmBook()">Send booking request</button>
+    </div>
+  </div>
+</div>
+ 
+<div class="toast" id="toast"></div>
+ 
+<script>
+const AMEN=[
+  {k:"wifi",l:"WiFi"},{k:"meals",l:"Meals included"},{k:"ac",l:"AC room"},
+  {k:"laundry",l:"Laundry"},{k:"24hr",l:"24hr entry"},{k:"attached",l:"Attached bathroom"},
+  {k:"parking",l:"Parking"},{k:"study",l:"Study room"},{k:"cctv",l:"CCTV security"},
+  {k:"water",l:"24hr hot water"}
+];
+ 
+let hostels=[
+  {id:1,name:"Himalaya Boys Hostel",area:"Baneshwor",type:"boys",price:4500,rating:4.7,reviews:38,totalRooms:24,availRooms:3,distKm:0.3,nearCollege:"Tribhuvan University",amenities:["wifi","meals","laundry","cctv"],verified:true,desc:"Well-known hostel in the heart of Baneshwor. Clean rooms, regular meals, CCTV security. Only 300m from TU main gate. Warden on duty 24hrs.",contact:"9801234567",rooms:[{type:"Single room",capacity:1,price:6500,available:1,emoji:"🛏️"},{type:"Double sharing",capacity:2,price:4500,available:2,emoji:"🛏️🛏️"},{type:"Triple sharing",capacity:3,price:3800,available:0,emoji:"🛏️🛏️🛏️"}]},
+  {id:2,name:"Sunrise Girls Hostel",area:"Koteshwor",type:"girls",price:5000,rating:4.8,reviews:52,totalRooms:30,availRooms:5,distKm:0.5,nearCollege:"Koteshwor Multiple Campus",amenities:["wifi","ac","attached","24hr","water"],verified:true,desc:"Modern girls hostel with attached bathrooms and 24hr entry. Female staff only. Quiet lane, strict security. Very close to Koteshwor campus.",contact:"9802345678",rooms:[{type:"Single AC room",capacity:1,price:7000,available:2,emoji:"🛏️"},{type:"Double sharing",capacity:2,price:5000,available:3,emoji:"🛏️🛏️"}]},
+  {id:3,name:"Green Valley Girls",area:"Baneshwor",type:"girls",price:4200,rating:4.5,reviews:44,totalRooms:18,availRooms:2,distKm:0.8,nearCollege:"Patan College",amenities:["wifi","laundry","attached","study"],verified:true,desc:"Quiet and clean hostel for girls. Dedicated study room open 24hrs. Home-cooked meals available on request. No boys allowed on premises.",contact:"9804567890",rooms:[{type:"Double sharing",capacity:2,price:4200,available:1,emoji:"🛏️🛏️"},{type:"Triple sharing",capacity:3,price:3500,available:1,emoji:"🛏️🛏️🛏️"}]},
+  {id:4,name:"Summit Boys Hostel",area:"New Baneshwor",type:"boys",price:5200,rating:4.9,reviews:67,totalRooms:40,availRooms:8,distKm:0.2,nearCollege:"IOE Pulchowk",amenities:["wifi","ac","meals","parking","attached","cctv","water"],verified:true,desc:"The highest-rated boys hostel in Kathmandu. AC rooms, all meals included, CCTV on every floor, motorbike parking. 200m walking distance from IOE main gate.",contact:"9805678901",rooms:[{type:"Single AC room",capacity:1,price:8000,available:3,emoji:"🛏️"},{type:"Double AC room",capacity:2,price:5200,available:5,emoji:"🛏️🛏️"}]},
+  {id:5,name:"Eagle Boys Hostel",area:"Koteshwor",type:"boys",price:4800,rating:4.6,reviews:41,totalRooms:22,availRooms:4,distKm:1.2,nearCollege:"Kathmandu University",amenities:["wifi","ac","attached","parking"],verified:true,desc:"Spacious rooms with attached bathrooms. Bike parking available. 1.2km from KU — microbus stop right outside the hostel.",contact:"9808901234",rooms:[{type:"Single room",capacity:1,price:6500,available:1,emoji:"🛏️"},{type:"Double sharing",capacity:2,price:4800,available:3,emoji:"🛏️🛏️"}]},
+  {id:6,name:"Devi Girls Hostel",area:"Kalanki",type:"girls",price:3600,rating:4.3,reviews:29,totalRooms:16,availRooms:6,distKm:2.0,nearCollege:"Kalanki Campus",amenities:["meals","laundry","study"],verified:true,desc:"Affordable girls hostel with homely atmosphere. Three meals included in fee. Study room available 24hrs. Good for budget-conscious students.",contact:"9807890123",rooms:[{type:"Double sharing",capacity:2,price:3600,available:3,emoji:"🛏️🛏️"},{type:"Triple sharing",capacity:3,price:2800,available:3,emoji:"🛏️🛏️🛏️"}]},
+  {id:7,name:"City Nest Boys",area:"Putalisadak",type:"boys",price:4000,rating:4.0,reviews:15,totalRooms:12,availRooms:0,distKm:1.5,nearCollege:"Amrit Campus",amenities:["wifi","24hr"],verified:false,desc:"Central location near Putalisadak chowk. Good for students who need easy access to the city center. Currently full.",contact:"9806789012",rooms:[{type:"Double sharing",capacity:2,price:4000,available:0,emoji:"🛏️🛏️"}]},
+  {id:8,name:"Patan View Girls",area:"Lagankhel",type:"girls",price:4100,rating:4.4,reviews:33,totalRooms:20,availRooms:4,distKm:0.6,nearCollege:"Patan Multiple Campus",amenities:["wifi","meals","24hr","water"],verified:true,desc:"Beautiful surroundings in Lagankhel. Walking distance from Patan Multiple Campus. Safe, quiet neighborhood. Meals and 24hr hot water included.",contact:"9809012345",rooms:[{type:"Single room",capacity:1,price:6000,available:1,emoji:"🛏️"},{type:"Double sharing",capacity:2,price:4100,available:3,emoji:"🛏️🛏️"}]},
+];
+ 
+let users=[
+  {id:1,name:"Admin User",email:"admin@basera.com",pass:"admin123",role:"admin",joined:"2024-01-01",status:"active"},
+  {id:2,name:"Aarav Sharma",email:"student@basera.com",pass:"student123",role:"user",joined:"2025-03-12",status:"active"},
+  {id:3,name:"Priya Thapa",email:"priya@gmail.com",pass:"priya123",role:"user",joined:"2025-04-05",status:"active"},
+  {id:4,name:"Bikash KC",email:"bikash@gmail.com",pass:"bikash123",role:"user",joined:"2025-05-20",status:"pending"},
+];
+ 
+let cu=null,cg="boys",af=["wifi"],eid=null,bkh="",nid=9;
+const bg={boys:"#E6F0FB",girls:"#FBE6F0"};
+const em={boys:"🏠",girls:"🌸"};
+ 
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2800)}
+function showLogin(){closeAll();document.getElementById("login-modal").classList.add("open")}
+function showSignup(){closeAll();document.getElementById("signup-modal").classList.add("open")}
+function closeAll(){document.querySelectorAll(".ov").forEach(o=>o.classList.remove("open"))}
+function showPage(id){["home-page","detail-page","admin-page","guide-page"].forEach(p=>document.getElementById(p).classList.add("hidden"));document.getElementById(id).classList.remove("hidden")}
+function goHome(){if(cu&&cu.role==="admin")showAdmin();else{showPage("home-page");renderCards()}}
+function showAdmin(){showPage("admin-page");renderAH();renderAU();updateSum()}
+function showGuide(){showPage("guide-page")}
+ 
+function updateNav(){
+  const r=document.getElementById("nav-r");
+  if(!cu){r.innerHTML=`<button class="nbtn" onclick="showLogin()">Log in</button><button class="nbtn pri" onclick="showSignup()">Sign up free</button>`;}
+  else if(cu.role==="admin"){r.innerHTML=`<span class="rp rp-a">⚙️ Admin</span><button class="nbtn" onclick="showAdmin()">Dashboard</button><button class="nbtn" onclick="doLogout()">Log out</button>`;}
+  else{r.innerHTML=`<span style="font-size:13px;color:var(--t2);font-weight:500">👋 ${cu.name.split(" ")[0]}</span><span class="rp rp-u">Student</span><button class="nbtn" onclick="doLogout()">Log out</button>`;}
+}
+ 
+function doLogin(){
+  const e=document.getElementById("le").value.trim(),p=document.getElementById("lp").value;
+  const u=users.find(x=>x.email===e&&x.pass===p);
+  if(!u){toast("❌ Wrong email or password");return;}
+  if(u.status==="blocked"){toast("🚫 Account blocked. Contact admin.");return;}
+  cu=u;closeAll();updateNav();
+  if(u.role==="admin"){showAdmin();toast("Welcome back, Admin! 👋");}
+  else toast("Welcome back, "+u.name.split(" ")[0]+"! 🎉");
+}
+function doSignup(){
+  const name=document.getElementById("sn").value.trim(),email=document.getElementById("se").value.trim(),pass=document.getElementById("sw2").value;
+  if(!name||!email||!pass){toast("Please fill all required fields");return;}
+  if(users.find(u=>u.email===email)){toast("Email already registered");return;}
+  const nu={id:users.length+1,name,email,pass,role:"user",joined:new Date().toISOString().slice(0,10),status:"active"};
+  users.push(nu);cu=nu;closeAll();updateNav();toast("Welcome to Basera, "+name.split(" ")[0]+"! 🎉");
+}
+function doLogout(){cu=null;updateNav();showPage("home-page");renderCards();toast("Logged out. See you soon!")}
+ 
+function setGender(g,el){cg=g;document.querySelectorAll(".gbtn").forEach(b=>b.classList.remove("active"));el.classList.add("active");document.getElementById("lt").textContent=(g==="boys"?"Boys":"Girls")+" hostels near you";renderCards()}
+function tc(el,f){el.classList.toggle("active");if(af.includes(f))af=af.filter(x=>x!==f);else af.push(f);renderCards()}
+function doSearch(){const q=document.getElementById("si").value.toLowerCase().trim();renderCards(q?hostels.filter(h=>h.name.toLowerCase().includes(q)||h.area.toLowerCase().includes(q)):null)}
+function sortCards(v){let d=[...hostels];if(v==="price")d.sort((a,b)=>a.price-b.price);else if(v==="rating")d.sort((a,b)=>b.rating-a.rating);else if(v==="dist")d.sort((a,b)=>a.distKm-b.distKm);else if(v==="avail")d.sort((a,b)=>b.availRooms-a.availRooms);renderCards(null,d)}
+ 
+function renderCards(filtered,sorted){
+  let data=sorted||filtered||hostels;
+  const col=document.getElementById("college-filter").value;
+  let shown=data.filter(h=>h.type===cg);
+  if(col)shown=shown.filter(h=>h.area===col||h.nearCollege.toLowerCase().includes(col.toLowerCase().replace("near ","").trim()));
+  if(af.length){const a=shown.filter(h=>af.every(f=>h.amenities.includes(f)));if(a.length)shown=a;}
+  document.getElementById("sc").textContent=hostels.length;
+  document.getElementById("cg").innerHTML=shown.map(h=>`
+    <div class="ch" onclick="showDetail(${h.id})">
+      <div class="ci" style="background:${bg[h.type]}">
+        <span style="font-size:52px">${em[h.type]}</span>
+        <span class="bt bt-${h.type}">${h.type==="boys"?"Boys":"Girls"}</span>
+        ${h.verified?`<span class="vb">✅ Verified</span>`:""}
+      </div>
+      <div class="cb">
+        <div class="cn">${h.name}</div>
+        <div class="cl">📍 ${h.area}, Kathmandu</div>
+        <div class="cd">🎓 ${h.distKm}km from ${h.nearCollege}</div>
+        <div class="cp">${h.amenities.slice(0,4).map(a=>`<span class="pl">${AMEN.find(x=>x.k===a)?.l||a}</span>`).join("")}</div>
+        <div class="cf">
+          <div>
+            <div class="pr">Rs. ${h.price.toLocaleString()} <span>/ month</span></div>
+            <div style="font-size:11px;color:#B87A12;font-weight:600">⭐ ${h.rating} <span style="color:var(--t3)">(${h.reviews})</span> · <span style="color:${h.availRooms>0?"#2A9B4E":"#C93B3B"}">${h.availRooms>0?h.availRooms+" rooms free":"Full"}</span></div>
+          </div>
+          <button class="bkbtn" onclick="event.stopPropagation();bookH('${h.name}')">Book visit</button>
+        </div>
+      </div>
+    </div>`).join("")||`<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--t3)">😕 No hostels match your filters. Try removing some.</div>`;
+}
+ 
+function showDetail(id){
+  const h=hostels.find(x=>x.id===id);if(!h)return;
+  document.getElementById("detail-content").innerHTML=`
+    <div class="dphotos">
+      <div class="mp" style="background:${bg[h.type]}">${em[h.type]}</div>
+      <div class="sp" style="background:${bg[h.type]};opacity:.75">🛏️</div>
+      <div class="sp" style="background:${bg[h.type]};opacity:.5">🚿</div>
+    </div>
+    <div class="dbody">
+      <div>
+        <div class="dtitle">${h.name}</div>
+        <div class="dloc">📍 ${h.area}, Kathmandu · ${h.type==="boys"?"Boys":"Girls"} hostel ${h.verified?"· ✅ Verified":""}</div>
+        <div class="ddist">🎓 ${h.distKm}km from ${h.nearCollege}</div>
+        <div class="ddesc">${h.desc}</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+          <div style="background:var(--bg2);border-radius:10px;padding:12px 18px;text-align:center"><div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--brand)">${h.totalRooms}</div><div style="font-size:11px;color:var(--t3)">Total rooms</div></div>
+          <div style="background:var(--bg2);border-radius:10px;padding:12px 18px;text-align:center"><div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:${h.availRooms>0?"#2A9B4E":"#C93B3B"}">${h.availRooms}</div><div style="font-size:11px;color:var(--t3)">Available now</div></div>
+          <div style="background:var(--bg2);border-radius:10px;padding:12px 18px;text-align:center"><div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--brand)">⭐ ${h.rating}</div><div style="font-size:11px;color:var(--t3)">${h.reviews} reviews</div></div>
+          <div style="background:var(--bg2);border-radius:10px;padding:12px 18px;text-align:center"><div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--brand)">📞</div><div style="font-size:11px;color:var(--t2);font-weight:600">${h.contact}</div></div>
+        </div>
+        <div class="dst">Amenities</div>
+        <div class="al">${h.amenities.map(a=>`<span class="at">${AMEN.find(x=>x.k===a)?.l||a}</span>`).join("")}</div>
+        <div class="dst">Room types & availability</div>
+        <div class="rg">${h.rooms.map(r=>`
+          <div class="rc">
+            <div class="rp2" style="background:${bg[h.type]};opacity:.8">${r.emoji}</div>
+            <div class="rb">
+              <div class="rn">${r.type}</div>
+              <div class="ra ${r.available>0?"ra-y":"ra-n"}">${r.available>0?r.available+" room(s) free":"Currently full"}</div>
+              <div style="font-size:11px;color:var(--t2)">👥 ${r.capacity} person${r.capacity>1?"s":""}</div>
+              <div class="rpr">Rs. ${r.price.toLocaleString()}<span style="font-size:11px;font-weight:400;color:var(--t3)">/mo</span></div>
+            </div>
+          </div>`).join("")}</div>
+      </div>
+      <div class="bsb">
+        <h3>Book a visit</h3>
+        <div class="pbig">Rs. ${h.price.toLocaleString()} <span>/ month</span></div>
+        <div class="frow"><label>Room type</label><select>${h.rooms.map(r=>`<option>${r.type} — Rs. ${r.price.toLocaleString()}/mo</option>`).join("")}</select></div>
+        <div class="frow"><label>Preferred visit date</label><input type="date"/></div>
+        <div class="frow"><label>Message (optional)</label><textarea placeholder="Any questions for the owner…"></textarea></div>
+        <button class="nbtn pri" style="width:100%;height:42px;font-size:14px;font-weight:600;margin-top:4px" onclick="bookH('${h.name}')">Request a visit</button>
+        <div style="font-size:11px;color:var(--t3);text-align:center;margin-top:10px">Free to browse · Login required to book</div>
+      </div>
+    </div>`;
+  showPage("detail-page");
+}
+ 
+function bookH(name){if(!cu){toast("Please log in to book a visit");showLogin();return;}bkh=name;document.getElementById("bkt").innerHTML=`Book visit — ${name} <button onclick="closeAll()">✕</button>`;document.getElementById("book-modal").classList.add("open")}
+function confirmBook(){const d=document.getElementById("bkd").value;if(!d){toast("Please pick a date");return;}closeAll();toast("✅ Booking request sent! The owner will contact you on "+d+".")}
+ 
+function switchTab(tab,el){document.querySelectorAll(".atab").forEach(t=>t.classList.remove("active"));document.querySelectorAll(".asec").forEach(s=>s.classList.remove("active"));el.classList.add("active");document.getElementById("tab-"+tab).classList.add("active")}
+ 
+function buildAmenG(sel){document.getElementById("ameng").innerHTML=AMEN.map(a=>`<label class="acb ${sel.includes(a.k)?"chk":""}"><input type="checkbox" value="${a.k}" ${sel.includes(a.k)?"checked":""} onchange="this.closest('.acb').classList.toggle('chk',this.checked)"/> ${a.l}</label>`).join("")}
+ 
+function openAdd(){eid=null;document.getElementById("hmt").innerHTML='Add hostel <button onclick="closeAll()">✕</button>';["hid","hn","ha","hf","htr","har","hd","hcol","hdesc","hcon"].forEach(i=>{const el=document.getElementById(i);if(el)el.value=""});document.getElementById("ht").value="boys";document.getElementById("hver").checked=false;document.getElementById("hphotos").innerHTML="";buildAmenG([]);document.getElementById("hmodal").classList.add("open")}
+ 
+function openEdit(id){
+  const h=hostels.find(x=>x.id===id);if(!h)return;
+  eid=id;
+  document.getElementById("hmt").innerHTML='Edit hostel <button onclick="closeAll()">✕</button>';
+  document.getElementById("hid").value=h.id;
+  document.getElementById("hn").value=h.name;
+  document.getElementById("ha").value=h.area;
+  document.getElementById("ht").value=h.type;
+  document.getElementById("hf").value=h.price;
+  document.getElementById("htr").value=h.totalRooms;
+  document.getElementById("har").value=h.availRooms;
+  document.getElementById("hd").value=h.distKm;
+  document.getElementById("hcol").value=h.nearCollege;
+  document.getElementById("hdesc").value=h.desc||"";
+  document.getElementById("hcon").value=h.contact||"";
+  document.getElementById("hver").checked=h.verified;
+  document.getElementById("hphotos").innerHTML="";
+  buildAmenG(h.amenities);
+  document.getElementById("hmodal").classList.add("open");
+}
+ 
+function fakePhoto(cid){const c=document.getElementById(cid);if(c.children.length>=5){toast("Max 5 photos");return;}const d=document.createElement("div");d.className="pt";d.textContent=["🛏️","🚿","🍽️","📚","🌿","🏠"][c.children.length%6];c.appendChild(d);toast("Photo added!")}
+ 
+function saveHostel(){
+  const name=document.getElementById("hn").value.trim(),area=document.getElementById("ha").value.trim(),price=parseInt(document.getElementById("hf").value);
+  if(!name||!area||!price){toast("Please fill hostel name, area and fee");return;}
+  const amenities=[...document.querySelectorAll("#ameng input:checked")].map(i=>i.value);
+  const data={name,area,type:document.getElementById("ht").value,price,totalRooms:parseInt(document.getElementById("htr").value)||0,availRooms:parseInt(document.getElementById("har").value)||0,distKm:parseFloat(document.getElementById("hd").value)||0,nearCollege:document.getElementById("hcol").value||"",desc:document.getElementById("hdesc").value,contact:document.getElementById("hcon").value,amenities,verified:document.getElementById("hver").checked};
+  if(eid){const i=hostels.findIndex(h=>h.id===eid);hostels[i]={...hostels[i],...data};toast("✅ Hostel updated!");}
+  else{hostels.push({id:nid++,rating:4.0,reviews:0,rooms:[],...data});toast("✅ Hostel added!");}
+  closeAll();renderAH();renderCards();
+}
+ 
+function delHostel(id){if(!confirm("Delete this hostel permanently?"))return;hostels=hostels.filter(h=>h.id!==id);renderAH();renderCards();toast("🗑️ Hostel deleted")}
+ 
+function renderAH(){
+  document.getElementById("htbody").innerHTML=hostels.map(h=>`<tr>
+    <td><strong>${h.name}</strong><br><span style="font-size:11px;color:var(--t3)">${h.desc?h.desc.slice(0,50)+"…":""}</span></td>
+    <td>${h.area}</td>
+    <td><span class="bt bt-${h.type}" style="font-size:11px;padding:2px 8px;border-radius:20px">${h.type}</span></td>
+    <td style="font-weight:600">Rs. ${h.price.toLocaleString()}</td>
+    <td><span style="color:${h.availRooms>0?"#2A9B4E":"#C93B3B"};font-weight:600">${h.availRooms}</span><span style="color:var(--t3)">/${h.totalRooms}</span></td>
+    <td style="color:var(--bd);font-weight:600">${h.distKm}km</td>
+    <td>⭐ ${h.rating}</td>
+    <td>${h.verified?"<span style='color:#2A9B4E;font-weight:600'>✅ Yes</span>":"<span style='color:#B87A12'>⏳ No</span>"}</td>
+    <td><div class="ta"><button class="tb s" onclick="openEdit(${h.id})">✏️ Edit</button><button class="tb d" onclick="delHostel(${h.id})">🗑️ Delete</button></div></td>
+  </tr>`).join("");
+  updateSum();
+}
+ 
+function updateSum(){
+  document.getElementById("adm-total").textContent=hostels.length;
+  document.getElementById("adm-boys").textContent=hostels.filter(h=>h.type==="boys").length;
+  document.getElementById("adm-girls").textContent=hostels.filter(h=>h.type==="girls").length;
+  document.getElementById("adm-rooms").textContent=hostels.reduce((s,h)=>s+h.totalRooms,0);
+}
+ 
+function renderAU(){
+  document.getElementById("utbody").innerHTML=users.map(u=>`<tr>
+    <td><strong>${u.name}</strong></td>
+    <td style="color:var(--t3)">${u.email}</td>
+    <td><span class="rp ${u.role==="admin"?"rp-a":"rp-u"}">${u.role}</span></td>
+    <td style="color:var(--t3)">${u.joined}</td>
+    <td><span class="dot dot-${u.status}"></span>${u.status}</td>
+    <td><div class="ta">${u.role!=="admin"?`<button class="tb ${u.status==="blocked"?"s":"d"}" onclick="toggleBlock(${u.id})">${u.status==="blocked"?"Unblock":"Block"}</button><button class="tb d" onclick="removeUser(${u.id})">🗑️</button>`:"-"}</div></td>
+  </tr>`).join("");
+  document.getElementById("ucl").textContent=users.length+" registered users";
+}
+ 
+function toggleBlock(id){const u=users.find(x=>x.id===id);if(!u)return;u.status=u.status==="blocked"?"active":"blocked";renderAU();toast(u.name.split(" ")[0]+" "+(u.status==="blocked"?"blocked 🚫":"unblocked ✅"))}
+function removeUser(id){if(!confirm("Remove this user?"))return;users=users.filter(u=>u.id!==id);renderAU();toast("User removed")}
+ 
+renderCards();
+</script>
+</body>
+</html>
